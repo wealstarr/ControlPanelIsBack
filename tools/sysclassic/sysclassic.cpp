@@ -24,7 +24,7 @@ bool IsControlPanelFrame(IShellBrowser* browser) {
     if (!browser) return false;
 
     IShellView* view = nullptr;
-    HRESULT hr = browser->GetActiveShellView(&view);
+    HRESULT hr = browser->QueryActiveShellView(&view);
     LogHr(L"GetActiveShellView", hr);
     if (FAILED(hr) || !view) return false;
 
@@ -83,7 +83,7 @@ HRESULT BrowseExistingControlPanelFrame(PCUIDLIST_ABSOLUTE targetPidl) {
         return hr;
     }
 
-    hr = E_NOTFOUND;
+    hr = HRESULT_FROM_WIN32(ERROR_NOT_FOUND);
 
     for (long i = 0; i < count; ++i) {
         VARIANT index;
