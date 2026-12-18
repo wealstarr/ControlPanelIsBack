@@ -26,7 +26,7 @@ jobs:
         shell: cmd
         run: |
           if not exist dist mkdir dist
-          cl /nologo /std:c++17 /EHsc /W4 /DUNICODE /D_UNICODE tools\sysclassic\sysclassic.cpp /link /SUBSYSTEM:WINDOWS ole32.lib /OUT:dist\sysclassic.exe
+          cl /nologo /std:c++17 /EHsc /W4 /DUNICODE /D_UNICODE tools\sysclassic\sysclassic.cpp /link /SUBSYSTEM:WINDOWS ole32.lib oleaut32.lib shell32.lib shlwapi.lib uuid.lib /OUT:dist\sysclassic.exe
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
